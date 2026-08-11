@@ -1,0 +1,345 @@
+.category-icon-shell {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-glyph {
+  position: relative;
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.fuel-body {
+  position: absolute;
+  top: 4rpx;
+  left: 3rpx;
+  width: 22rpx;
+  height: 28rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 5rpx 5rpx 2rpx 2rpx;
+}
+
+.fuel-window {
+  width: 12rpx;
+  height: 8rpx;
+  margin: 4rpx auto 0;
+  border: 2rpx solid currentColor;
+  border-radius: 2rpx;
+}
+
+.fuel-base {
+  position: absolute;
+  bottom: 1rpx;
+  left: 0;
+  width: 29rpx;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.fuel-hose {
+  position: absolute;
+  top: 8rpx;
+  right: 0;
+  width: 9rpx;
+  height: 19rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+  border-radius: 0 7rpx 7rpx 0;
+}
+
+.bolt-top,
+.bolt-bottom {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.bolt-top {
+  top: 0;
+  left: 12rpx;
+  border-right: 9rpx solid currentColor;
+  border-bottom: 19rpx solid transparent;
+  transform: skewX(-10deg);
+}
+
+.bolt-bottom {
+  right: 10rpx;
+  bottom: 0;
+  border-top: 19rpx solid transparent;
+  border-left: 9rpx solid currentColor;
+  transform: skewX(-10deg);
+}
+
+.car-roof {
+  position: absolute;
+  top: 5rpx;
+  left: 8rpx;
+  width: 20rpx;
+  height: 13rpx;
+  border: 3rpx solid currentColor;
+  border-bottom: 0;
+  border-radius: 9rpx 9rpx 0 0;
+}
+
+.car-body {
+  position: absolute;
+  top: 15rpx;
+  left: 2rpx;
+  width: 32rpx;
+  height: 15rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 7rpx 7rpx 4rpx 4rpx;
+}
+
+.car-wheel {
+  position: absolute;
+  bottom: 1rpx;
+  width: 7rpx;
+  height: 7rpx;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.car-wheel-left { left: 7rpx; }
+.car-wheel-right { right: 7rpx; }
+
+.toll-beam {
+  position: absolute;
+  top: 4rpx;
+  left: 1rpx;
+  width: 34rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: currentColor;
+}
+
+.toll-post {
+  position: absolute;
+  top: 9rpx;
+  width: 4rpx;
+  height: 25rpx;
+  border-radius: 0 0 2rpx 2rpx;
+  background: currentColor;
+}
+
+.toll-post-left { left: 5rpx; }
+.toll-post-right { right: 5rpx; }
+
+.toll-lane {
+  position: absolute;
+  top: 10rpx;
+  width: 3rpx;
+  height: 11rpx;
+  background: currentColor;
+}
+
+.toll-lane-left { left: 14rpx; }
+.toll-lane-right { right: 14rpx; }
+
+.wrench-glyph { transform: rotate(42deg); }
+
+.wrench-head {
+  position: absolute;
+  top: 1rpx;
+  left: 9rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border: 4rpx solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+
+.wrench-handle {
+  position: absolute;
+  top: 12rpx;
+  left: 14rpx;
+  width: 6rpx;
+  height: 18rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.wrench-hole {
+  position: absolute;
+  left: 11rpx;
+  bottom: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.hammer-glyph { transform: rotate(-38deg); }
+
+.hammer-head {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 28rpx;
+  height: 9rpx;
+  border-radius: 3rpx;
+  background: currentColor;
+}
+
+.hammer-handle {
+  position: absolute;
+  top: 10rpx;
+  left: 15rpx;
+  width: 6rpx;
+  height: 24rpx;
+  border-radius: 0 0 4rpx 4rpx;
+  background: currentColor;
+}
+
+.shield-body {
+  position: absolute;
+  top: 2rpx;
+  left: 5rpx;
+  width: 27rpx;
+  height: 32rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 12rpx 12rpx 15rpx 15rpx;
+}
+
+.shield-check,
+.clipboard-check {
+  position: absolute;
+  width: 8rpx;
+  height: 15rpx;
+  border-right: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+  transform: rotate(45deg);
+}
+
+.shield-check {
+  top: 8rpx;
+  left: 15rpx;
+}
+
+.wash-drop {
+  position: absolute;
+  border: 3rpx solid currentColor;
+  border-radius: 50% 50% 50% 10%;
+  transform: rotate(45deg);
+}
+
+.wash-drop-large {
+  top: 1rpx;
+  left: 7rpx;
+  width: 13rpx;
+  height: 13rpx;
+}
+
+.wash-drop-small {
+  top: 8rpx;
+  right: 3rpx;
+  width: 9rpx;
+  height: 9rpx;
+}
+
+.wash-wave {
+  position: absolute;
+  left: 2rpx;
+  width: 32rpx;
+  height: 7rpx;
+  border-top: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.wash-wave-top { bottom: 8rpx; }
+.wash-wave-bottom { bottom: 1rpx; left: 7rpx; width: 24rpx; }
+
+.box-body {
+  position: absolute;
+  top: 8rpx;
+  left: 2rpx;
+  width: 29rpx;
+  height: 25rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+}
+
+.box-tape {
+  position: absolute;
+  top: 8rpx;
+  left: 13rpx;
+  width: 8rpx;
+  height: 13rpx;
+  border-right: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+  border-left: 3rpx solid currentColor;
+}
+
+.box-spark {
+  position: absolute;
+  top: 3rpx;
+  right: 0;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.box-spark-horizontal { width: 10rpx; height: 3rpx; }
+.box-spark-vertical { top: 0; right: 3rpx; width: 3rpx; height: 10rpx; }
+
+.clipboard-body {
+  position: absolute;
+  top: 5rpx;
+  left: 5rpx;
+  width: 27rpx;
+  height: 30rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+}
+
+.clipboard-clip {
+  position: absolute;
+  top: 1rpx;
+  left: 12rpx;
+  width: 13rpx;
+  height: 8rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 5rpx 5rpx 2rpx 2rpx;
+  background: inherit;
+}
+
+.clipboard-check {
+  top: 11rpx;
+  left: 14rpx;
+}
+
+.rescue-ring {
+  position: absolute;
+  top: 2rpx;
+  left: 2rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+
+.rescue-cross {
+  position: absolute;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.rescue-cross-horizontal { top: 16rpx; left: 9rpx; width: 18rpx; height: 4rpx; }
+.rescue-cross-vertical { top: 9rpx; left: 16rpx; width: 4rpx; height: 18rpx; }
+
+.more-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+}
+
+.more-dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: currentColor;
+}

@@ -18,7 +18,9 @@
       <text class="field-label required">费用分类</text>
       <picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" bindchange="onCategoryChange">
         <view class="category-picker">
-          <view class="category-picker-icon" style="background: {{categories[categoryIndex].color}}1A; color: {{categories[categoryIndex].color}}">{{categories[categoryIndex].icon}}</view>
+          <view class="category-picker-icon-slot">
+            <category-icon category-id="{{categories[categoryIndex].id}}" color="{{categories[categoryIndex].color}}" size="52" />
+          </view>
           <text>{{categories[categoryIndex].name}}</text>
           <text class="picker-arrow">›</text>
         </view>
@@ -64,12 +66,12 @@
 
     <view class="field">
       <text class="field-label">商家或地点</text>
-      <input class="input" placeholder="例如：中石化文一路站" maxlength="40" value="{{merchant}}" data-field="merchant" bindinput="onInput" />
+      <input class="input" placeholder="{{merchantPlaceholder}}" maxlength="40" value="{{merchant}}" data-field="merchant" bindinput="onInput" />
     </view>
 
     <view class="field">
       <text class="field-label">备注</text>
-      <textarea class="textarea" placeholder="例如：95号加满、含洗车券" maxlength="200" value="{{note}}" data-field="note" bindinput="onInput"></textarea>
+      <textarea class="textarea" placeholder="{{notePlaceholder}}" maxlength="200" value="{{note}}" data-field="note" bindinput="onInput"></textarea>
     </view>
   </view>
 

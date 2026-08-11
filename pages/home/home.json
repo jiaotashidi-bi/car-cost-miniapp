@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "车里有数"
+  "navigationBarTitleText": "车里有数",
+  "usingComponents": {
+    "category-icon": "/components/category-icon/category-icon"
+  }
 }

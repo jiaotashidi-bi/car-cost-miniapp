@@ -42,16 +42,10 @@
   background: #f8fafd;
 }
 
-.category-picker-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.category-picker-icon-slot {
   width: 52rpx;
   height: 52rpx;
   margin-right: 17rpx;
-  border-radius: 15rpx;
-  font-size: 20rpx;
-  font-weight: 700;
 }
 
 .picker-arrow {

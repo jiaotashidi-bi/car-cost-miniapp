@@ -1,0 +1,75 @@
+<view class="category-icon-shell" style="width: {{size}}rpx; height: {{size}}rpx; border-radius: {{size * 0.29}}rpx; background: {{color}}1A; color: {{color}}" aria-hidden="true">
+  <view class="category-glyph fuel-glyph" wx:if="{{categoryId === 'fuel'}}">
+    <view class="fuel-body"><view class="fuel-window"></view></view>
+    <view class="fuel-base"></view>
+    <view class="fuel-hose"></view>
+  </view>
+
+  <view class="category-glyph charging-glyph" wx:elif="{{categoryId === 'charging'}}">
+    <view class="bolt-top"></view>
+    <view class="bolt-bottom"></view>
+  </view>
+
+  <view class="category-glyph car-glyph" wx:elif="{{categoryId === 'parking'}}">
+    <view class="car-roof"></view>
+    <view class="car-body"></view>
+    <view class="car-wheel car-wheel-left"></view>
+    <view class="car-wheel car-wheel-right"></view>
+  </view>
+
+  <view class="category-glyph toll-glyph" wx:elif="{{categoryId === 'toll'}}">
+    <view class="toll-beam"></view>
+    <view class="toll-post toll-post-left"></view>
+    <view class="toll-post toll-post-right"></view>
+    <view class="toll-lane toll-lane-left"></view>
+    <view class="toll-lane toll-lane-right"></view>
+  </view>
+
+  <view class="category-glyph wrench-glyph" wx:elif="{{categoryId === 'maintenance'}}">
+    <view class="wrench-head"></view>
+    <view class="wrench-handle"></view>
+    <view class="wrench-hole"></view>
+  </view>
+
+  <view class="category-glyph hammer-glyph" wx:elif="{{categoryId === 'repair'}}">
+    <view class="hammer-head"></view>
+    <view class="hammer-handle"></view>
+  </view>
+
+  <view class="category-glyph shield-glyph" wx:elif="{{categoryId === 'insurance'}}">
+    <view class="shield-body"></view>
+    <view class="shield-check"></view>
+  </view>
+
+  <view class="category-glyph wash-glyph" wx:elif="{{categoryId === 'wash'}}">
+    <view class="wash-drop wash-drop-large"></view>
+    <view class="wash-drop wash-drop-small"></view>
+    <view class="wash-wave wash-wave-top"></view>
+    <view class="wash-wave wash-wave-bottom"></view>
+  </view>
+
+  <view class="category-glyph box-glyph" wx:elif="{{categoryId === 'accessory'}}">
+    <view class="box-body"></view>
+    <view class="box-tape"></view>
+    <view class="box-spark box-spark-horizontal"></view>
+    <view class="box-spark box-spark-vertical"></view>
+  </view>
+
+  <view class="category-glyph clipboard-glyph" wx:elif="{{categoryId === 'inspection'}}">
+    <view class="clipboard-body"></view>
+    <view class="clipboard-clip"></view>
+    <view class="clipboard-check"></view>
+  </view>
+
+  <view class="category-glyph rescue-glyph" wx:elif="{{categoryId === 'rescue'}}">
+    <view class="rescue-ring"></view>
+    <view class="rescue-cross rescue-cross-horizontal"></view>
+    <view class="rescue-cross rescue-cross-vertical"></view>
+  </view>
+
+  <view class="category-glyph more-glyph" wx:else>
+    <view class="more-dot"></view>
+    <view class="more-dot"></view>
+    <view class="more-dot"></view>
+  </view>
+</view>

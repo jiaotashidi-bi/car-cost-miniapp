@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "记录支出"
+  "navigationBarTitleText": "记录支出",
+  "usingComponents": {
+    "category-icon": "/components/category-icon/category-icon"
+  }
 }

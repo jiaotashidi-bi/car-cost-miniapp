@@ -78,6 +78,7 @@ function calculateTripCost(options) {
   const energyCost = energy.energyCost
   const parkingCost = money(number(options.parkingCost))
   const totalCost = money(energyCost + tollCost + parkingCost)
+  const distanceBasedCost = money(energyCost + parkingCost)
   const people = Math.max(1, Math.floor(number(options.people, 1)))
 
   return {
@@ -87,7 +88,7 @@ function calculateTripCost(options) {
     parkingCost,
     totalCost,
     perPersonCost: money(totalCost / people),
-    costPerKm: distanceKm ? money(totalCost / distanceKm) : 0,
+    costPerKm: distanceKm ? money(distanceBasedCost / distanceKm) : 0,
     cityDistanceKm: energy.cityDistanceKm,
     highwayDistanceKm: energy.highwayDistanceKm,
     fuelLiters: energy.fuelLiters,

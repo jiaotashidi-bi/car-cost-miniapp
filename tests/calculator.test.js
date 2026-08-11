@@ -36,7 +36,7 @@ test('calculates round-trip cost with ETC discount and people split', () => {
     parkingCost: 20,
     totalCost: 235,
     perPersonCost: 47,
-    costPerKm: 1.18,
+    costPerKm: 0.7,
     cityDistanceKm: 200,
     highwayDistanceKm: 0,
     fuelLiters: 16,

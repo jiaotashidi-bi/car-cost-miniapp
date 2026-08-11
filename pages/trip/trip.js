@@ -1,6 +1,8 @@
 const storage = require('../../services/storage')
 const { STRATEGIES, planRoute, hasOnlineRoute } = require('../../services/route')
 const { calculateTripCost, money } = require('../../services/calculator')
+const { formatDurationMinutes } = require('../../utils/duration')
+const { buildRouteMap } = require('../../utils/route-map')
 
 Page({
   data: {
@@ -120,10 +122,14 @@ Page({
         electricRatio: vehicle.electricRatio
       })
       const energyLabel = vehicle.energyType === 'electric' ? '电费' : (vehicle.energyType === 'phev' ? '能源费' : '油费')
+      const durationMinutes = Math.max(0, Number(route.durationMinutes) || 0) * (this.data.roundTrip ? 2 : 1)
+      const routeMap = buildRouteMap(route)
+      const { routePolyline, ...routeSummary } = route
       this.setData({
         result: {
-          ...route,
+          ...routeSummary,
           ...cost,
+          ...routeMap,
           sourceText: '高德地图预估',
           energyLabel,
           totalText: cost.totalCost.toFixed(2),
@@ -136,6 +142,8 @@ Page({
           cityDistanceText: money(cost.cityDistanceKm).toFixed(1),
           highwayDistanceText: money(cost.highwayDistanceKm).toFixed(1),
           effectiveFuelConsumptionText: money(cost.effectiveFuelConsumption).toFixed(1),
+          durationMinutes,
+          durationText: formatDurationMinutes(durationMinutes),
           roadSplitSource
         }
       })
@@ -150,12 +158,13 @@ Page({
   saveTrip() {
     const result = this.data.result
     if (!result) return
+    const { mapMarkers, mapPolyline, mapIncludePoints, ...savedResult } = result
     storage.saveTrip({
       origin: this.data.origin || '起点',
       destination: this.data.destination || '终点',
       strategyId: this.data.strategies[this.data.strategyIndex].id,
       roundTrip: this.data.roundTrip,
-      result
+      result: savedResult
     })
     wx.showToast({ title: '已保存本次试算', icon: 'success' })
   },

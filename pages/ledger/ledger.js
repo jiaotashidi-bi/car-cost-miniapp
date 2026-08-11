@@ -2,6 +2,7 @@ const storage = require('../../services/storage')
 const { EXPENSE_CATEGORIES, getCategory } = require('../../data/categories')
 const { summarizeExpenses, money } = require('../../services/calculator')
 const { currentMonth } = require('../../utils/date')
+const { buildExpenseDisplay } = require('../../utils/expense-display')
 
 Page({
   data: {
@@ -36,11 +37,12 @@ Page({
       .filter((item) => this.data.selectedCategory === 'all' || item.categoryId === this.data.selectedCategory)
       .map((item) => {
         const category = getCategory(item.categoryId)
+        const display = buildExpenseDisplay(item, category.name)
         return {
           ...item,
+          ...display,
           amountText: money(item.amount).toFixed(2),
           categoryName: category.name,
-          categoryIcon: category.icon,
           categoryColor: category.color,
           energyText: item.energyDetail && Number(item.energyDetail.quantity) > 0
             ? `${item.energyDetail.quantity} ${item.energyDetail.unit || ''}${Number(item.energyDetail.unitPrice) > 0 ? ` × ¥${item.energyDetail.unitPrice}` : ''}`
@@ -70,7 +72,9 @@ Page({
   },
 
   addExpense() {
-    wx.navigateTo({ url: '/pages/expense-edit/expense-edit' })
+    const categoryId = this.data.selectedCategory
+    const query = categoryId && categoryId !== 'all' ? `?categoryId=${encodeURIComponent(categoryId)}` : ''
+    wx.navigateTo({ url: `/pages/expense-edit/expense-edit${query}` })
   },
 
   editExpense(event) {

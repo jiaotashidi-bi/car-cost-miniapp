@@ -163,6 +163,18 @@ function selectPath(paths, strategyId) {
   return paths[0]
 }
 
+function getRoutePolyline(path, limit = 520) {
+  const raw = (Array.isArray(path && path.steps) ? path.steps : [])
+    .map((step) => String(step.polyline || '').trim())
+    .filter(Boolean)
+    .join(';')
+  const points = raw.split(';').filter(Boolean)
+  if (points.length <= limit) return points.join(';')
+  return Array.from({ length: limit }, (_, index) => (
+    points[Math.round(index * (points.length - 1) / (limit - 1))]
+  )).join(';')
+}
+
 async function fetchRoute(input, key) {
   const [originPoint, destinationPoint] = await Promise.all([
     geocode(input.origin, input.city, key),
@@ -176,7 +188,7 @@ async function fetchRoute(input, key) {
     strategy: strategy.value,
     cartype: CARTYPES[input.energyType],
     plate: input.plateNumber,
-    show_fields: 'cost',
+    show_fields: 'cost,polyline',
     output: 'JSON'
   })
   const paths = result.route && Array.isArray(result.route.paths) ? result.route.paths : []
@@ -192,6 +204,9 @@ async function fetchRoute(input, key) {
     tollDistanceKm: Number(cost.toll_distance || 0) / 1000,
     trafficLights: Number(cost.traffic_lights || 0),
     restriction: String(path.restriction || '0'),
+    originLocation: originPoint.location,
+    destinationLocation: destinationPoint.location,
+    routePolyline: getRoutePolyline(path),
     originName: originPoint.formattedAddress,
     destinationName: destinationPoint.formattedAddress,
     strategyName: strategy.name,

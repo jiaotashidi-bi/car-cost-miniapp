@@ -1,5 +1,5 @@
 const storage = require('../../services/storage')
-const { EXPENSE_CATEGORIES } = require('../../data/categories')
+const { EXPENSE_CATEGORIES, getExpenseFormHints } = require('../../data/categories')
 const { today } = require('../../utils/date')
 const { calculateFuelEconomy } = require('../../services/calculator')
 
@@ -45,6 +45,8 @@ Page({
     mileage: '',
     merchant: '',
     note: '',
+    merchantPlaceholder: getExpenseFormHints('fuel').merchantPlaceholder,
+    notePlaceholder: getExpenseFormHints('fuel').notePlaceholder,
     showEnergyFields: false,
     isFuel: false,
     energyQuantityLabel: '',
@@ -68,6 +70,7 @@ Page({
       }
       this.setData({
         categoryIndex,
+        ...getExpenseFormHints(EXPENSE_CATEGORIES[categoryIndex].id),
         ...getEnergyState(EXPENSE_CATEGORIES[categoryIndex].id, null, vehicle)
       })
       return
@@ -83,6 +86,7 @@ Page({
       mileage: expense.mileage ? String(expense.mileage) : '',
       merchant: expense.merchant || '',
       note: expense.note || '',
+      ...getExpenseFormHints(expense.categoryId),
       ...getEnergyState(expense.categoryId, expense.energyDetail, vehicle),
       isEdit: true
     })
@@ -98,6 +102,7 @@ Page({
     const categoryId = this.data.categories[categoryIndex].id
     this.setData({
       categoryIndex,
+      ...getExpenseFormHints(categoryId),
       ...getEnergyState(categoryId, null, storage.getVehicle())
     })
   },

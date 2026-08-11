@@ -45,7 +45,6 @@ Page({
         ...item,
         amountText: money(item.amount).toFixed(2),
         categoryName: category.name,
-        categoryIcon: category.icon,
         categoryColor: category.color
       }
     })

@@ -11,6 +11,7 @@ Car Cost Mini Program is a native WeChat Mini Program for personal vehicle expen
 ### 主要功能
 
 - **行程费用试算**：输入起点和终点，获取高德推荐路线、里程、预计通行费与耗时。
+- **路线地图**：行程计算完成后显示起终点和本次高德规划路线，支持拖动与缩放查看。
 - **分路况油耗**：车辆档案分别保存市区油耗和高速油耗；试算时按收费道路里程估算高速路段，其余按市区路段计算。
 - **完整成本构成**：计算油费/电费、ETC 折扣、往返、停车费、人均费用和每公里成本。
 - **汽车费用账本**：记录加油、充电、洗车、保险、停车、保养、轮胎和汽车用品等支出。
@@ -28,6 +29,7 @@ Car Cost Mini Program is a native WeChat Mini Program for personal vehicle expen
 高速用油量 = 高速里程 × 高速百公里油耗 ÷ 100
 油费 =（市区用油量 + 高速用油量）× 油价
 总费用 = 油费/电费 + 通行费 + 停车费
+每公里费用 =（油费/电费 + 停车费）÷ 总里程（不含通行费）
 ```
 
 高德路线接口当前提供的是收费道路里程，因此项目将其作为高速里程的近似值。通行费、路况划分和油价均为估算信息，实际金额以车辆仪表、收费站、ETC 账单及加油站成交价为准。
@@ -114,6 +116,7 @@ car-cost-miniapp/
 ### Features
 
 - **Trip cost estimation:** plan a route by origin and destination and obtain estimated distance, duration, and tolls from AMap.
+- **Route map:** display the selected AMap route after calculation, with pan and zoom controls.
 - **Road-specific fuel economy:** store separate urban and highway consumption values and calculate fuel use for each road segment.
 - **Cost breakdown:** estimate fuel/electricity, ETC-discounted tolls, round trips, parking, per-person cost, and cost per kilometre.
 - **Expense ledger:** track fuel, charging, washing, insurance, parking, maintenance, tyres, and accessories.
@@ -129,6 +132,7 @@ Urban litres = urban distance × urban L/100 km ÷ 100
 Highway litres = highway distance × highway L/100 km ÷ 100
 Fuel cost = (urban litres + highway litres) × fuel price
 Total trip cost = energy cost + tolls + parking
+Cost per kilometre = (energy cost + parking) ÷ distance (excluding tolls)
 ```
 
 The AMap response currently exposes toll-road distance, which this project uses as an approximation of highway distance. Route classification, tolls, and regional fuel prices are estimates; actual dashboard readings, ETC statements, and station prices take precedence.

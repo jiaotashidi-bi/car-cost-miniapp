@@ -52,17 +52,36 @@
 
   <view class="quick-grid">
     <view class="quick-item quick-trip" bindtap="goTrip">
-      <text class="quick-icon">算</text>
+      <view class="quick-icon" aria-hidden="true">
+        <view class="route-glyph">
+          <view class="route-point route-start"></view>
+          <view class="route-path"></view>
+          <view class="route-point route-end"></view>
+        </view>
+      </view>
       <text class="quick-title">算一程</text>
       <text class="quick-desc">油费 · 高速费</text>
     </view>
     <view class="quick-item quick-add" bindtap="addExpense">
-      <text class="quick-icon">＋</text>
+      <view class="quick-icon" aria-hidden="true">
+        <view class="receipt-glyph">
+          <view class="receipt-line receipt-line-top"></view>
+          <view class="receipt-line receipt-line-bottom"></view>
+          <view class="receipt-plus receipt-plus-horizontal"></view>
+          <view class="receipt-plus receipt-plus-vertical"></view>
+        </view>
+      </view>
       <text class="quick-title">记一笔</text>
       <text class="quick-desc">10秒记账</text>
     </view>
     <view class="quick-item quick-care" bindtap="goGarage">
-      <text class="quick-icon">养</text>
+      <view class="quick-icon" aria-hidden="true">
+        <view class="wrench-glyph">
+          <view class="wrench-head"></view>
+          <view class="wrench-handle"></view>
+          <view class="wrench-hole"></view>
+        </view>
+      </view>
       <text class="quick-title">看养护</text>
       <text class="quick-desc">到期提醒</text>
     </view>
@@ -92,7 +111,9 @@
     </view>
     <view wx:if="{{recentExpenses.length}}" class="expense-list">
       <view class="expense-item" wx:for="{{recentExpenses}}" wx:key="id">
-        <view class="expense-icon" style="background: {{item.categoryColor}}1A; color: {{item.categoryColor}}">{{item.categoryIcon}}</view>
+        <view class="expense-icon-slot">
+          <category-icon category-id="{{item.categoryId}}" color="{{item.categoryColor}}" size="66" />
+        </view>
         <view class="expense-main">
           <text class="expense-name">{{item.categoryName}}</text>
           <text class="expense-meta">{{item.date}} · {{item.merchant || '未填写商家'}}</text>

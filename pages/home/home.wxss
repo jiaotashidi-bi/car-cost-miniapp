@@ -197,6 +197,7 @@
 }
 
 .quick-icon {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -206,19 +207,142 @@
   border-radius: 17rpx;
   background: #e8f1fd;
   color: #2364d2;
-  font-size: 24rpx;
-  font-weight: 750;
 }
 
 .quick-add .quick-icon {
   background: #e8f7f6;
   color: #168b8d;
-  font-size: 34rpx;
 }
 
 .quick-care .quick-icon {
   background: #edf0f7;
   color: #4b5c78;
+}
+
+.route-glyph {
+  position: relative;
+  width: 31rpx;
+  height: 29rpx;
+}
+
+.route-point {
+  position: absolute;
+  z-index: 2;
+  width: 7rpx;
+  height: 7rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  background: #e8f1fd;
+}
+
+.route-start {
+  left: 0;
+  bottom: 0;
+}
+
+.route-end {
+  top: 0;
+  right: 0;
+}
+
+.route-path {
+  position: absolute;
+  top: 7rpx;
+  left: 7rpx;
+  width: 17rpx;
+  height: 14rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  border-radius: 0 12rpx 0 0;
+  transform: skewX(-18deg);
+}
+
+.receipt-glyph {
+  position: relative;
+  width: 27rpx;
+  height: 32rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 5rpx;
+  box-sizing: border-box;
+}
+
+.receipt-line {
+  position: absolute;
+  left: 5rpx;
+  height: 3rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.receipt-line-top {
+  top: 6rpx;
+  width: 13rpx;
+}
+
+.receipt-line-bottom {
+  top: 12rpx;
+  width: 9rpx;
+}
+
+.receipt-plus {
+  position: absolute;
+  right: 4rpx;
+  bottom: 6rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.receipt-plus-horizontal {
+  width: 11rpx;
+  height: 3rpx;
+}
+
+.receipt-plus-vertical {
+  right: 8rpx;
+  bottom: 2rpx;
+  width: 3rpx;
+  height: 11rpx;
+}
+
+.wrench-glyph {
+  position: relative;
+  width: 30rpx;
+  height: 32rpx;
+  transform: rotate(42deg);
+}
+
+.wrench-head {
+  position: absolute;
+  top: 0;
+  left: 6rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border: 4rpx solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.wrench-handle {
+  position: absolute;
+  top: 9rpx;
+  left: 10rpx;
+  width: 5rpx;
+  height: 17rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+}
+
+.wrench-hole {
+  position: absolute;
+  left: 7rpx;
+  bottom: 0;
+  width: 11rpx;
+  height: 11rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #edf0f7;
 }
 
 .quick-title,
@@ -308,15 +432,10 @@
   border-bottom: none;
 }
 
-.expense-icon {
-  display: flex;
+.expense-icon-slot {
   flex: 0 0 66rpx;
-  align-items: center;
-  justify-content: center;
+  width: 66rpx;
   height: 66rpx;
-  border-radius: 19rpx;
-  font-size: 22rpx;
-  font-weight: 700;
 }
 
 .expense-main {

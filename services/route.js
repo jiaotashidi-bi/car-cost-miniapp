@@ -16,6 +16,18 @@ const CARTYPES = {
   phev: 2
 }
 
+function getRoutePolyline(path, limit = 520) {
+  const raw = (Array.isArray(path && path.steps) ? path.steps : [])
+    .map((step) => String(step.polyline || '').trim())
+    .filter(Boolean)
+    .join(';')
+  const points = raw.split(';').filter(Boolean)
+  if (points.length <= limit) return points.join(';')
+  return Array.from({ length: limit }, (_, index) => (
+    points[Math.round(index * (points.length - 1) / (limit - 1))]
+  )).join(';')
+}
+
 const AMAP_ERROR_MESSAGES = {
   USERKEY_PLAT_NOMATCH: '路线服务暂不可用，请稍后再试',
   INVALID_USER_KEY: '路线服务暂不可用，请稍后再试',
@@ -133,7 +145,7 @@ async function planDirectRoute(input) {
     strategy: strategy.amap,
     cartype: CARTYPES[input.energyType] || 0,
     plate: input.plateNumber || '',
-    show_fields: 'cost',
+    show_fields: 'cost,polyline',
     output: 'JSON'
   })
   const paths = result.route && Array.isArray(result.route.paths) ? result.route.paths : []
@@ -151,6 +163,9 @@ async function planDirectRoute(input) {
     toll: Number(cost.tolls || 0),
     tollDistanceKm: Number(cost.toll_distance || 0) / 1000,
     trafficLights: Number(cost.traffic_lights || 0),
+    originLocation: originPoint.location,
+    destinationLocation: destinationPoint.location,
+    routePolyline: getRoutePolyline(path),
     originName: originPoint.formatted_address || input.origin,
     destinationName: destinationPoint.formatted_address || input.destination,
     strategyName: strategy.name,

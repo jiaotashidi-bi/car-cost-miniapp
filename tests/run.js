@@ -1,3 +1,7 @@
 require('./calculator.test')
 require('./storage.test')
 require('./oil-price.test')
+require('./categories.test')
+require('./duration.test')
+require('./route-map.test')
+require('./expense-display.test')

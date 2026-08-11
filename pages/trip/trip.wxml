@@ -130,6 +130,35 @@
         <text class="result-distance-label">{{roundTrip ? '往返总里程' : '单程里程'}}</text>
       </view>
     </view>
+    <view class="route-map-panel" wx:if="{{result.mapReady}}">
+      <view class="route-map-caption">
+        <view class="route-map-endpoint route-map-origin">
+          <text class="route-map-dot"></text>
+          <text class="route-map-name">{{result.originName || origin}}</text>
+        </view>
+        <text class="route-map-arrow">→</text>
+        <view class="route-map-endpoint route-map-destination">
+          <text class="route-map-dot"></text>
+          <text class="route-map-name">{{result.destinationName || destination}}</text>
+        </view>
+      </view>
+      <view class="route-map-frame">
+        <map
+          id="trip-route-map"
+          class="trip-route-map"
+          latitude="{{result.mapLatitude}}"
+          longitude="{{result.mapLongitude}}"
+          scale="{{result.mapScale}}"
+          markers="{{result.mapMarkers}}"
+          polyline="{{result.mapPolyline}}"
+          include-points="{{result.mapIncludePoints}}"
+          show-scale
+          enable-zoom
+          enable-scroll
+        />
+      </view>
+      <text class="route-map-note">路线来自本次高德规划，可拖动或缩放查看</text>
+    </view>
     <view class="result-breakdown">
       <view class="breakdown-item">
         <text class="breakdown-label">{{result.energyLabel}}</text>
@@ -145,9 +174,9 @@
       </view>
     </view>
     <view class="result-insights">
-      <view class="insight-pill">每公里 ¥{{result.costPerKmText}}</view>
+      <view class="insight-pill">每公里（不含高速费）¥{{result.costPerKmText}}</view>
       <view class="insight-pill">人均 ¥{{result.perPersonText}}</view>
-      <view class="insight-pill" wx:if="{{result.durationMinutes}}">约 {{result.durationMinutes}} 分钟</view>
+      <view class="insight-pill" wx:if="{{result.durationText}}">约 {{result.durationText}}</view>
     </view>
     <view class="result-road-mix" wx:if="{{vehicle.energyType !== 'electric'}}">
       <view class="result-road-item">

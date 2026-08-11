@@ -30,19 +30,21 @@
 
   <view class="expense-list" wx:if="{{visibleExpenses.length}}">
     <view class="expense-card" wx:for="{{visibleExpenses}}" wx:key="id" data-id="{{item.id}}" bindtap="editExpense" bindlongpress="deleteExpense">
-      <view class="expense-icon" style="background: {{item.categoryColor}}1A; color: {{item.categoryColor}}">{{item.categoryIcon}}</view>
+      <view class="expense-icon-slot">
+        <category-icon category-id="{{item.categoryId}}" color="{{item.categoryColor}}" size="72" />
+      </view>
       <view class="expense-copy">
         <view class="expense-title-row">
-          <text class="expense-title">{{item.categoryName}}</text>
+          <text class="expense-title">{{item.displayTitle}}</text>
           <text class="expense-amount">-¥{{item.amountText}}</text>
         </view>
         <view class="expense-detail-row">
-          <text>{{item.date}}</text>
-          <text wx:if="{{item.mileage}}"> · {{item.mileage}} km</text>
-          <text wx:if="{{item.merchant}}"> · {{item.merchant}}</text>
+          <text class="expense-category-tag" style="background: {{item.categoryColor}}1A; color: {{item.categoryColor}}">{{item.categoryName}}</text>
+          <text class="expense-detail-text">{{item.date}}</text>
+          <text class="expense-detail-text" wx:if="{{item.mileage}}"> · {{item.mileage}} km</text>
+          <text class="expense-detail-text" wx:if="{{item.displayMerchant}}"> · {{item.displayMerchant}}</text>
         </view>
         <text class="expense-energy" wx:if="{{item.energyText}}">{{item.energyText}}{{item.energyDetail.isFullTank ? ' · 已加满' : ''}}</text>
-        <text class="expense-note" wx:if="{{item.note}}">{{item.note}}</text>
       </view>
     </view>
   </view>
