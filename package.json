@@ -1,0 +1,10 @@
+{
+  "name": "car-cost-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "汽车费用、行程成本与养护提醒微信小程序 MVP",
+  "scripts": {
+    "test": "node tests/run.js",
+    "check": "node scripts/check-project.js"
+  }
+}

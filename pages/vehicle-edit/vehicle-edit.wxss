@@ -1,0 +1,74 @@
+.form-section-title {
+  display: block;
+  margin-bottom: 28rpx;
+  color: #21344d;
+  font-size: 30rpx;
+  font-weight: 680;
+}
+
+.field-help {
+  display: block;
+  margin-top: 10rpx;
+  color: #919dab;
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
+.fuel-profile-help {
+  margin-top: -6rpx;
+}
+
+.source-note {
+  margin: 4rpx 4rpx 28rpx;
+  padding: 22rpx 24rpx;
+  border-left: 6rpx solid #2f88d3;
+  border-radius: 6rpx 18rpx 18rpx 6rpx;
+  background: #f1f6fc;
+}
+
+.source-note-title,
+.source-note-text {
+  display: block;
+}
+
+.source-note-title {
+  color: #315a87;
+  font-size: 23rpx;
+  font-weight: 650;
+}
+
+.source-note-text {
+  margin-top: 7rpx;
+  color: #718096;
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+.save-button {
+  margin-bottom: 20rpx;
+}
+
+.oil-price-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.oil-price-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.oil-price-button {
+  flex: 0 0 224rpx;
+  min-height: 86rpx;
+  margin: 0;
+  padding: 0 18rpx;
+  font-size: 24rpx;
+}
+
+.oil-price-button[disabled] {
+  border-color: #e0e6ee;
+  color: #a2acba;
+  background: #f4f6f9;
+}

@@ -1,0 +1,109 @@
+<view class="page garage-page">
+  <view class="page-header garage-header">
+    <view>
+      <text class="eyebrow">MY GARAGE</text>
+      <text class="page-title">爱车健康档案</text>
+      <text class="page-subtitle">用时间和里程双重提醒，提前看见下一笔养护支出。</text>
+    </view>
+  </view>
+
+  <view class="vehicle-card" bindtap="editVehicle">
+    <view class="vehicle-top">
+      <view class="vehicle-emblem">车</view>
+      <view class="vehicle-copy">
+        <text class="vehicle-name">{{vehicle.nickname || '我的爱车'}}</text>
+        <text class="vehicle-model">{{vehicle.brandModel || '点击补全品牌与车型'}}</text>
+      </view>
+      <text class="vehicle-edit">编辑 ›</text>
+    </view>
+    <view class="vehicle-data">
+      <view class="vehicle-data-item">
+        <text class="vehicle-data-value">{{vehicle.currentMileage || 0}}</text>
+        <text class="vehicle-data-label">当前里程 km</text>
+      </view>
+      <view class="vehicle-data-line"></view>
+      <view class="vehicle-data-item">
+        <text class="vehicle-data-value">{{energyName}}</text>
+        <text class="vehicle-data-label">{{energyDetail}}</text>
+      </view>
+    </view>
+    <view class="plate-line">
+      <text class="plate-number">{{vehicle.plateNumber || '未填写车牌'}}</text>
+      <text class="purchase-date">购车 {{vehicle.purchaseDate}}</text>
+    </view>
+  </view>
+
+  <view class="health-strip">
+    <view class="health-item health-danger">
+      <text class="health-number">{{overdueCount}}</text>
+      <text class="health-label">建议检查</text>
+    </view>
+    <view class="health-item health-warning">
+      <text class="health-number">{{soonCount}}</text>
+      <text class="health-label">即将到期</text>
+    </view>
+    <view class="health-item health-normal">
+      <text class="health-number">{{normalCount}}</text>
+      <text class="health-label">状态正常</text>
+    </view>
+  </view>
+
+  <view class="economy-card" wx:if="{{fuelEconomy}}">
+    <view>
+      <text class="economy-eyebrow">真实加满法油耗</text>
+      <view class="economy-value-line">
+        <text class="economy-value">{{fuelEconomy.consumption}}</text>
+        <text class="economy-unit">L/100km</text>
+      </view>
+    </view>
+    <view class="economy-meta">
+      <text>{{fuelEconomy.intervals}} 个有效区间</text>
+      <text>累计 {{fuelEconomy.distanceKm}} km</text>
+    </view>
+  </view>
+
+  <view class="data-entry" bindtap="manageData">
+    <view class="data-entry-icon">存</view>
+    <view class="data-entry-copy">
+      <text class="data-entry-title">数据备份与恢复</text>
+      <text class="data-entry-desc">导出本地账本，换手机也能恢复</text>
+    </view>
+    <text class="data-entry-arrow">›</text>
+  </view>
+
+  <view class="maintenance-heading">
+    <view>
+      <text class="maintenance-title">养护计划</text>
+      <text class="maintenance-subtitle">周期可按车辆手册继续定制</text>
+    </view>
+    <text class="section-link" bindtap="addMaintenanceExpense">记保养费</text>
+  </view>
+
+  <view class="plan-list">
+    <view class="plan-card" wx:for="{{plans}}" wx:key="id">
+      <view class="plan-icon plan-{{item.status}}">{{item.icon}}</view>
+      <view class="plan-copy">
+        <view class="plan-title-row">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="tag {{item.status === 'overdue' ? 'tag-danger' : (item.status === 'soon' ? 'tag-warning' : '')}}">{{item.statusText}}</text>
+        </view>
+        <text class="plan-description">{{item.description}}</text>
+        <text class="plan-due plan-due-{{item.status}}">{{item.dueText}}</text>
+        <view class="plan-meta">
+          <text>上次 {{item.lastDate}}</text>
+          <text wx:if="{{item.intervalKm}}"> · 每 {{item.intervalKm}} km</text>
+          <text wx:if="{{item.intervalMonths}}"> · 每 {{item.intervalMonths}} 个月</text>
+        </view>
+        <view class="plan-actions">
+          <button class="plan-adjust" data-id="{{item.id}}" bindtap="editPlan">调整周期</button>
+          <button class="plan-complete" data-id="{{item.id}}" bindtap="completePlan">标记已完成</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safety-note">
+    <text class="safety-icon">i</text>
+    <text>养护时间为规则预测，不代替车辆手册、仪表故障提示或专业检查。轮胎还应结合胎龄、花纹深度、鼓包和裂纹判断。</text>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+<view class="page expense-edit-page">
+  <view class="page-header">
+    <text class="eyebrow">QUICK ENTRY</text>
+    <text class="page-title">{{isEdit ? '编辑这笔支出' : '今天，车上花了什么？'}}</text>
+    <text class="page-subtitle">金额和分类必填，其他信息会让后续统计更准确。</text>
+  </view>
+
+  <view class="amount-card">
+    <text class="amount-label">支出金额</text>
+    <view class="amount-input-line">
+      <text class="amount-currency">¥</text>
+      <input class="amount-input" type="digit" focus="{{!isEdit}}" placeholder="0.00" value="{{amount}}" data-field="amount" bindinput="onInput" bindblur="syncEnergyAmounts" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="field-label required">费用分类</text>
+      <picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="category-picker">
+          <view class="category-picker-icon" style="background: {{categories[categoryIndex].color}}1A; color: {{categories[categoryIndex].color}}">{{categories[categoryIndex].icon}}</view>
+          <text>{{categories[categoryIndex].name}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="energy-panel" wx:if="{{showEnergyFields}}">
+      <view class="energy-panel-head">
+        <text class="energy-panel-title">补能明细</text>
+        <text class="tag" wx:if="{{isFuel && energyGrade}}">{{energyGradeLabel}}</text>
+      </view>
+      <view class="field-grid">
+        <view class="field">
+          <text class="field-label">{{energyQuantityLabel}}</text>
+          <input class="input" type="digit" placeholder="填写后计算真实能耗" value="{{quantity}}" data-field="quantity" bindinput="onInput" bindblur="syncEnergyAmounts" />
+        </view>
+        <view class="field">
+          <text class="field-label">{{energyPriceLabel}}</text>
+          <input class="input" type="digit" placeholder="可由金额反算" value="{{unitPrice}}" data-field="unitPrice" bindinput="onInput" bindblur="syncEnergyAmounts" />
+        </view>
+      </view>
+      <view class="energy-switch" wx:if="{{isFuel}}">
+        <view>
+          <text class="energy-switch-title">本次加满</text>
+          <text class="energy-switch-desc">连续两次“加满”可计算真实百公里油耗</text>
+        </view>
+        <switch color="#166B4F" checked="{{isFullTank}}" bindchange="onFullTankChange" />
+      </view>
+    </view>
+
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label required">日期</text>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="picker-value">{{date}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">当时里程（km）</text>
+        <input class="input" type="number" placeholder="可选" value="{{mileage}}" data-field="mileage" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">商家或地点</text>
+      <input class="input" placeholder="例如：中石化文一路站" maxlength="40" value="{{merchant}}" data-field="merchant" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">备注</text>
+      <textarea class="textarea" placeholder="例如：95号加满、含洗车券" maxlength="200" value="{{note}}" data-field="note" bindinput="onInput"></textarea>
+    </view>
+  </view>
+
+  <button class="primary-button save-button" loading="{{saving}}" bindtap="save">{{isEdit ? '保存修改' : '保存这笔支出'}}</button>
+  <text class="privacy-note">数据当前仅保存在你的设备本地</text>
+</view>

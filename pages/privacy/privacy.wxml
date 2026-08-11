@@ -1,0 +1,49 @@
+<view class="page privacy-page">
+  <view class="page-header">
+    <text class="eyebrow">PRIVACY BY DESIGN</text>
+    <text class="page-title">数据如何被使用</text>
+    <text class="page-subtitle">本小程序遵循最少必要原则，只为计算费用、管理账本和提供养护提醒处理数据。</text>
+  </view>
+
+  <view class="privacy-section">
+    <text class="section-number">01</text>
+    <view class="section-copy">
+      <text class="section-title">本地车辆与账本数据</text>
+      <text class="section-text">车辆昵称、车型、车牌、里程、能耗、支出和养护记录默认保存在当前设备中，不会自动上传这些账本数据。</text>
+    </view>
+  </view>
+
+  <view class="privacy-section">
+    <text class="section-number">02</text>
+    <view class="section-copy">
+      <text class="section-title">在线路线计算</text>
+      <text class="section-text">仅当你主动点击“计算行程费用”时，起点、终点、城市和车辆能源类型会用于在线路线与收费估算，并由高德地图处理。</text>
+      <text class="section-text">车牌默认不会提交。只有你主动开启“考虑车牌限行”时，本次算路才会提交车牌信息。</text>
+    </view>
+  </view>
+
+  <view class="privacy-section">
+    <text class="section-number">03</text>
+    <view class="section-copy">
+      <text class="section-title">短期路线缓存</text>
+      <text class="section-text">为减少短时间内的重复查询，相同路线结果可能被临时保留约5分钟，不会写入你的长期账本。</text>
+    </view>
+  </view>
+
+  <view class="privacy-section">
+    <text class="section-number">04</text>
+    <view class="section-copy">
+      <text class="section-title">备份、恢复与删除</text>
+      <text class="section-text">导出的备份文件由你自行保存和分享，其中可能包含车牌及行程信息。你可以在“爱车—数据备份与恢复”中导出、恢复或清空所有本地数据。</text>
+    </view>
+  </view>
+
+  <view class="privacy-section">
+    <text class="section-number">05</text>
+    <view class="section-copy">
+      <text class="section-title">当前不申请的权限</text>
+      <text class="section-text">当前版本不读取通讯录、相册和麦克风，也不自动获取设备定位；起点和终点由你手工输入。</text>
+    </view>
+  </view>
+
+</view>

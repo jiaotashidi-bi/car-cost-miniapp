@@ -1,0 +1,410 @@
+.garage-header {
+  margin-bottom: 26rpx;
+}
+
+.vehicle-card {
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(140deg, #172c49, #245781);
+  color: #ffffff;
+  box-shadow: 0 18rpx 38rpx rgba(22, 50, 82, 0.23);
+}
+
+.vehicle-top {
+  display: flex;
+  align-items: center;
+}
+
+.vehicle-emblem {
+  display: flex;
+  flex: 0 0 74rpx;
+  align-items: center;
+  justify-content: center;
+  height: 74rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.18);
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 25rpx;
+  font-weight: 750;
+}
+
+.vehicle-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.vehicle-name,
+.vehicle-model {
+  display: block;
+}
+
+.vehicle-name {
+  font-size: 31rpx;
+  font-weight: 680;
+}
+
+.vehicle-model {
+  overflow: hidden;
+  margin-top: 5rpx;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 21rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehicle-edit {
+  color: rgba(255, 255, 255, 0.69);
+  font-size: 22rpx;
+}
+
+.vehicle-data {
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  padding: 25rpx 0;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.vehicle-data-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.vehicle-data-value,
+.vehicle-data-label {
+  display: block;
+}
+
+.vehicle-data-value {
+  overflow: hidden;
+  font-size: 31rpx;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehicle-data-label {
+  overflow: hidden;
+  margin-top: 6rpx;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 19rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehicle-data-line {
+  width: 1rpx;
+  height: 55rpx;
+  margin: 0 27rpx;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.plate-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 23rpx;
+}
+
+.plate-number {
+  padding: 7rpx 12rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.18);
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.purchase-date {
+  color: rgba(255, 255, 255, 0.53);
+  font-size: 19rpx;
+}
+
+.health-strip {
+  display: flex;
+  margin-bottom: 32rpx;
+  padding: 24rpx 16rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(24, 55, 90, 0.055);
+}
+
+.health-item {
+  flex: 1;
+  text-align: center;
+}
+
+.health-number,
+.health-label {
+  display: block;
+}
+
+.health-number {
+  font-size: 34rpx;
+  font-weight: 720;
+}
+
+.health-label {
+  margin-top: 5rpx;
+  color: #8490a0;
+  font-size: 20rpx;
+}
+
+.health-danger .health-number {
+  color: #bd4552;
+}
+
+.health-warning .health-number {
+  color: #b96b22;
+}
+
+.health-normal .health-number {
+  color: #2c6bbb;
+}
+
+.economy-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: -10rpx 0 22rpx;
+  padding: 25rpx 27rpx;
+  border-radius: 23rpx;
+  background: #f2f6fc;
+}
+
+.economy-eyebrow {
+  display: block;
+  color: #718096;
+  font-size: 19rpx;
+}
+
+.economy-value-line {
+  display: flex;
+  align-items: baseline;
+  margin-top: 4rpx;
+}
+
+.economy-value {
+  color: #25466e;
+  font-size: 39rpx;
+  font-weight: 720;
+}
+
+.economy-unit {
+  margin-left: 8rpx;
+  color: #718096;
+  font-size: 20rpx;
+}
+
+.economy-meta {
+  color: #8795a8;
+  font-size: 18rpx;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.economy-meta text {
+  display: block;
+}
+
+.data-entry {
+  display: flex;
+  align-items: center;
+  margin: -10rpx 0 32rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: 0 7rpx 24rpx rgba(24, 55, 90, 0.05);
+}
+
+.data-entry-icon {
+  display: flex;
+  flex: 0 0 58rpx;
+  align-items: center;
+  justify-content: center;
+  height: 58rpx;
+  border-radius: 17rpx;
+  background: #e8f1fd;
+  color: #3869ab;
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.data-entry-copy {
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.data-entry-title,
+.data-entry-desc {
+  display: block;
+}
+
+.data-entry-title {
+  font-size: 25rpx;
+  font-weight: 650;
+}
+
+.data-entry-desc {
+  margin-top: 5rpx;
+  color: #8b96a6;
+  font-size: 20rpx;
+}
+
+.data-entry-arrow {
+  color: #a5b0bf;
+  font-size: 36rpx;
+}
+
+.maintenance-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 4rpx 20rpx;
+}
+
+.maintenance-title,
+.maintenance-subtitle {
+  display: block;
+}
+
+.maintenance-title {
+  font-size: 33rpx;
+  font-weight: 680;
+}
+
+.maintenance-subtitle {
+  margin-top: 6rpx;
+  color: #8894a4;
+  font-size: 21rpx;
+}
+
+.plan-card {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+  padding: 26rpx;
+  border-radius: 25rpx;
+  background: #ffffff;
+  box-shadow: 0 7rpx 24rpx rgba(24, 55, 90, 0.05);
+}
+
+.plan-icon {
+  display: flex;
+  flex: 0 0 67rpx;
+  align-items: center;
+  justify-content: center;
+  height: 67rpx;
+  border-radius: 19rpx;
+  background: #e8f1fd;
+  color: #2a66bd;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.plan-overdue {
+  background: #fdebed;
+  color: #bd4552;
+}
+
+.plan-soon {
+  background: #fff5e8;
+  color: #b96b22;
+}
+
+.plan-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plan-name {
+  font-size: 27rpx;
+  font-weight: 650;
+}
+
+.plan-description,
+.plan-due,
+.plan-meta {
+  display: block;
+}
+
+.plan-description {
+  margin-top: 7rpx;
+  color: #7e8a9b;
+  font-size: 21rpx;
+}
+
+.plan-due {
+  margin-top: 13rpx;
+  color: #2d69b1;
+  font-size: 23rpx;
+  font-weight: 620;
+}
+
+.plan-due-overdue {
+  color: #bd4552;
+}
+
+.plan-due-soon {
+  color: #b96b22;
+}
+
+.plan-meta {
+  margin-top: 7rpx;
+  color: #9aa5b4;
+  font-size: 19rpx;
+}
+
+.plan-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.plan-complete,
+.plan-adjust {
+  flex: 1;
+  min-height: 63rpx;
+  margin: 0;
+  border-radius: 16rpx;
+  background: #eaf1fd;
+  color: #2a66bd;
+  font-size: 22rpx;
+}
+
+.plan-adjust {
+  border: 1rpx solid #dfe6ef;
+  background: #ffffff;
+  color: #697689;
+}
+
+.safety-note {
+  display: flex;
+  align-items: flex-start;
+  margin: 26rpx 4rpx 8rpx;
+  color: #8a95a5;
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+.safety-icon {
+  display: flex;
+  flex: 0 0 30rpx;
+  align-items: center;
+  justify-content: center;
+  height: 30rpx;
+  margin: 2rpx 11rpx 0 0;
+  border: 1rpx solid #aeb9c8;
+  border-radius: 50%;
+  font-size: 17rpx;
+}

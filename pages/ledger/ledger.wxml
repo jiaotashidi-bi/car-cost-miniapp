@@ -1,0 +1,61 @@
+<view class="page ledger-page">
+  <view class="ledger-heading">
+    <view>
+      <text class="eyebrow">EXPENSE LEDGER</text>
+      <text class="page-title">每一笔，都有来处</text>
+    </view>
+    <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+      <view class="month-picker">{{monthLabel}} ›</view>
+    </picker>
+  </view>
+
+  <view class="ledger-summary">
+    <text class="summary-label">本月总支出</text>
+    <view class="summary-money-line">
+      <text class="summary-currency">¥</text>
+      <text class="summary-money">{{totalText}}</text>
+    </view>
+    <view class="summary-meta">
+      <text>{{count}} 笔记录</text>
+      <text class="summary-dot">·</text>
+      <text>最高分类 {{topCategoryText}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="category-row">
+      <view class="category-chip {{selectedCategory === item.id ? 'category-active' : ''}}" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="selectCategory">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="expense-list" wx:if="{{visibleExpenses.length}}">
+    <view class="expense-card" wx:for="{{visibleExpenses}}" wx:key="id" data-id="{{item.id}}" bindtap="editExpense" bindlongpress="deleteExpense">
+      <view class="expense-icon" style="background: {{item.categoryColor}}1A; color: {{item.categoryColor}}">{{item.categoryIcon}}</view>
+      <view class="expense-copy">
+        <view class="expense-title-row">
+          <text class="expense-title">{{item.categoryName}}</text>
+          <text class="expense-amount">-¥{{item.amountText}}</text>
+        </view>
+        <view class="expense-detail-row">
+          <text>{{item.date}}</text>
+          <text wx:if="{{item.mileage}}"> · {{item.mileage}} km</text>
+          <text wx:if="{{item.merchant}}"> · {{item.merchant}}</text>
+        </view>
+        <text class="expense-energy" wx:if="{{item.energyText}}">{{item.energyText}}{{item.energyDetail.isFullTank ? ' · 已加满' : ''}}</text>
+        <text class="expense-note" wx:if="{{item.note}}">{{item.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card empty-state ledger-empty" wx:else>
+    <text class="empty-icon">账</text>
+    <text class="empty-title">这个月还没有记录</text>
+    <text class="empty-text">加油、停车、保养、洗车，先记下第一笔吧</text>
+    <button class="ghost-button empty-button" bindtap="addExpense">记下第一笔</button>
+  </view>
+
+  <view class="fab" bindtap="addExpense">
+    <text class="fab-plus">＋</text>
+    <text>记一笔</text>
+  </view>
+</view>

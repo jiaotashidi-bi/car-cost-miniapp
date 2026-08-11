@@ -1,0 +1,38 @@
+<view class="page maintenance-edit-page">
+  <view class="page-header">
+    <text class="eyebrow">MAINTENANCE RULE</text>
+    <text class="page-title">{{form.name}}</text>
+    <text class="page-subtitle">{{form.description}}。请优先参考车辆随车手册和实际车况。</text>
+  </view>
+
+  <view class="card">
+    <text class="form-section-title">上次完成记录</text>
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label required">完成日期</text>
+        <picker mode="date" value="{{form.lastDate}}" bindchange="onDateChange">
+          <view class="picker-value">{{form.lastDate}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label required">当时里程（km）</text>
+        <input class="input" type="number" value="{{form.lastMileage}}" data-field="lastMileage" bindinput="onInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="form-section-title">提醒周期</text>
+    <view class="field">
+      <text class="field-label">里程周期（km）</text>
+      <input class="input" type="number" placeholder="不按里程时填0" value="{{form.intervalKm}}" data-field="intervalKm" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">时间周期（月）</text>
+      <input class="input" type="number" placeholder="不按时间时填0" value="{{form.intervalMonths}}" data-field="intervalMonths" bindinput="onInput" />
+    </view>
+    <view class="rule-tip">两个周期同时填写时，任意一个先到就会触发提醒。</view>
+  </view>
+
+  <button class="primary-button" loading="{{saving}}" bindtap="save">保存养护计划</button>
+</view>

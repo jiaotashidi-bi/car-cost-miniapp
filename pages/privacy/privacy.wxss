@@ -1,0 +1,39 @@
+.privacy-section {
+  display: flex;
+  margin-bottom: 17rpx;
+  padding: 27rpx;
+  border-radius: 23rpx;
+  background: #ffffff;
+  box-shadow: 0 7rpx 23rpx rgba(24, 55, 90, 0.045);
+}
+
+.section-number {
+  flex: 0 0 50rpx;
+  color: #9aacc0;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.section-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-title,
+.section-text {
+  display: block;
+}
+
+.section-title {
+  color: #26394f;
+  font-size: 27rpx;
+  font-weight: 670;
+}
+
+.section-text {
+  margin-top: 10rpx;
+  color: #748195;
+  font-size: 22rpx;
+  line-height: 1.75;
+}

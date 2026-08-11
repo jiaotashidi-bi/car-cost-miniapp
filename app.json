@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/trip/trip",
+    "pages/ledger/ledger",
+    "pages/expense-edit/expense-edit",
+    "pages/garage/garage",
+    "pages/vehicle-edit/vehicle-edit",
+    "pages/maintenance-edit/maintenance-edit",
+    "pages/data-management/data-management",
+    "pages/privacy/privacy"
+  ],
+  "window": {
+    "navigationBarTitleText": "车里有数",
+    "navigationBarBackgroundColor": "#F4F7FB",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F7FB",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7C8798",
+    "selectedColor": "#2364D2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "概览"
+      },
+      {
+        "pagePath": "pages/trip/trip",
+        "text": "算一程"
+      },
+      {
+        "pagePath": "pages/ledger/ledger",
+        "text": "账本"
+      },
+      {
+        "pagePath": "pages/garage/garage",
+        "text": "爱车"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

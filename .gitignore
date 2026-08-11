@@ -1,0 +1,29 @@
+# WeChat Developer Tools local configuration
+project.config.json
+project.private.config.json
+
+# Local cloud configuration (may contain a real CloudBase environment ID)
+config/cloud.js
+
+# Preview artifacts can contain temporary access information
+*-preview-qr.png
+*-preview-info.json
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies, logs, coverage, and editor files
+node_modules/
+cloudfunctions/**/node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,123 @@
+.amount-card {
+  margin-bottom: 22rpx;
+  padding: 30rpx 32rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #1a3659, #244f7b);
+  color: #ffffff;
+  box-shadow: 0 16rpx 34rpx rgba(22, 50, 82, 0.21);
+}
+
+.amount-label {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 22rpx;
+}
+
+.amount-input-line {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.amount-currency {
+  margin-right: 14rpx;
+  font-size: 36rpx;
+  font-weight: 650;
+}
+
+.amount-input {
+  flex: 1;
+  height: 90rpx;
+  color: #ffffff;
+  font-size: 66rpx;
+  font-weight: 700;
+}
+
+.category-picker {
+  display: flex;
+  align-items: center;
+  min-height: 86rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #dde5ef;
+  border-radius: 18rpx;
+  background: #f8fafd;
+}
+
+.category-picker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  margin-right: 17rpx;
+  border-radius: 15rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.picker-arrow {
+  margin-left: auto;
+  color: #96a2b2;
+  font-size: 36rpx;
+}
+
+.energy-panel {
+  margin-bottom: 27rpx;
+  padding: 23rpx;
+  border-radius: 20rpx;
+  background: #f1f6fc;
+}
+
+.energy-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.energy-panel-title {
+  color: #315a87;
+  font-size: 25rpx;
+  font-weight: 660;
+}
+
+.energy-panel .field {
+  margin-bottom: 0;
+}
+
+.energy-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #dfe8f2;
+}
+
+.energy-switch-title,
+.energy-switch-desc {
+  display: block;
+}
+
+.energy-switch-title {
+  color: #365a82;
+  font-size: 23rpx;
+  font-weight: 620;
+}
+
+.energy-switch-desc {
+  margin-top: 5rpx;
+  color: #8493a6;
+  font-size: 19rpx;
+}
+
+.save-button {
+  margin-top: 8rpx;
+}
+
+.privacy-note {
+  display: block;
+  margin: 20rpx 0;
+  color: #98a3b2;
+  font-size: 20rpx;
+  text-align: center;
+}

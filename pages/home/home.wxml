@@ -1,0 +1,109 @@
+<view class="page home-page">
+  <view class="home-topbar">
+    <view>
+      <text class="eyebrow">CAR WALLET</text>
+      <text class="page-title">每一公里，都心中有数</text>
+    </view>
+    <view class="car-badge" bindtap="goGarage">
+      <text class="car-badge-mark">车</text>
+    </view>
+  </view>
+
+  <view class="hero-card">
+    <view class="hero-head">
+      <view>
+        <text class="hero-label">{{monthLabel}}用车支出</text>
+        <view class="money-line">
+          <text class="currency">¥</text>
+          <text class="hero-money">{{monthTotal}}</text>
+        </view>
+      </view>
+      <view class="vehicle-pill" bindtap="goGarage">
+        <text>{{vehicle.nickname || '我的爱车'}}</text>
+        <text class="vehicle-arrow">›</text>
+      </view>
+    </view>
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <text class="hero-stat-value">¥{{yearTotal}}</text>
+        <text class="hero-stat-label">今年累计</text>
+      </view>
+      <view class="hero-divider"></view>
+      <view class="hero-stat">
+        <text class="hero-stat-value">¥{{costPerKm}}</text>
+        <text class="hero-stat-label">今年每公里</text>
+      </view>
+      <view class="hero-divider"></view>
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{vehicle.currentMileage || 0}}</text>
+        <text class="hero-stat-label">当前公里</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="setup-card" wx:if="{{!profileComplete}}" bindtap="setupVehicle">
+    <view class="setup-step">01</view>
+    <view class="setup-copy">
+      <text class="setup-title">先完善爱车资料</text>
+      <text class="setup-desc">填写车型、里程和真实能耗，费用与养护预测才会准确</text>
+    </view>
+    <text class="setup-arrow">›</text>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item quick-trip" bindtap="goTrip">
+      <text class="quick-icon">算</text>
+      <text class="quick-title">算一程</text>
+      <text class="quick-desc">油费 · 高速费</text>
+    </view>
+    <view class="quick-item quick-add" bindtap="addExpense">
+      <text class="quick-icon">＋</text>
+      <text class="quick-title">记一笔</text>
+      <text class="quick-desc">10秒记账</text>
+    </view>
+    <view class="quick-item quick-care" bindtap="goGarage">
+      <text class="quick-icon">养</text>
+      <text class="quick-title">看养护</text>
+      <text class="quick-desc">到期提醒</text>
+    </view>
+  </view>
+
+  <view class="card maintenance-card" wx:if="{{nextPlan}}" bindtap="goGarage">
+    <view class="card-title-row">
+      <text class="card-title">下一项养护</text>
+      <text class="tag {{nextPlan.status === 'overdue' ? 'tag-danger' : (nextPlan.status === 'soon' ? 'tag-warning' : '')}}">{{nextPlan.statusText}}</text>
+    </view>
+    <view class="maintenance-main">
+      <view class="maintenance-icon">{{nextPlan.icon}}</view>
+      <view class="maintenance-copy">
+        <text class="maintenance-name">{{nextPlan.name}}</text>
+        <text class="maintenance-desc">{{nextPlan.description}}</text>
+        <text class="maintenance-next" wx:if="{{nextPlan.nextMileage}}">{{nextPlan.nextMileage}} km · {{nextPlan.nextDate || '按里程提醒'}}</text>
+        <text class="maintenance-next" wx:else>{{nextPlan.nextDate}}</text>
+      </view>
+      <text class="maintenance-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card recent-card">
+    <view class="card-title-row">
+      <text class="card-title">最近支出</text>
+      <text class="section-link" bindtap="goLedger">查看全部</text>
+    </view>
+    <view wx:if="{{recentExpenses.length}}" class="expense-list">
+      <view class="expense-item" wx:for="{{recentExpenses}}" wx:key="id">
+        <view class="expense-icon" style="background: {{item.categoryColor}}1A; color: {{item.categoryColor}}">{{item.categoryIcon}}</view>
+        <view class="expense-main">
+          <text class="expense-name">{{item.categoryName}}</text>
+          <text class="expense-meta">{{item.date}} · {{item.merchant || '未填写商家'}}</text>
+        </view>
+        <text class="expense-amount">-¥{{item.amountText}}</text>
+      </view>
+    </view>
+    <view wx:else class="empty-state compact-empty">
+      <text class="empty-icon">⌁</text>
+      <text class="empty-title">还没有支出记录</text>
+      <text class="empty-text">记下第一笔，开始了解真实用车成本</text>
+    </view>
+  </view>
+</view>

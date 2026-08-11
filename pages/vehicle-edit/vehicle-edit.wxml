@@ -1,0 +1,118 @@
+<view class="page vehicle-edit-page">
+  <view class="page-header">
+    <text class="eyebrow">VEHICLE PROFILE</text>
+    <text class="page-title">把车况告诉我</text>
+    <text class="page-subtitle">里程和能耗越准确，行程费用与养护预测越可靠。</text>
+  </view>
+
+  <view class="card">
+    <text class="form-section-title">基本信息</text>
+    <view class="field">
+      <text class="field-label required">车辆昵称</text>
+      <input class="input" placeholder="例如：小灰、通勤车" maxlength="20" value="{{form.nickname}}" data-field="nickname" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">品牌与车型</text>
+      <input class="input" placeholder="例如：大众 高尔夫 2024款" maxlength="40" value="{{form.brandModel}}" data-field="brandModel" bindinput="onInput" />
+    </view>
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label">车牌号</text>
+        <input class="input" placeholder="可选" maxlength="8" value="{{form.plateNumber}}" data-field="plateNumber" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">购车日期</text>
+        <picker mode="date" value="{{form.purchaseDate}}" bindchange="onPurchaseDateChange">
+          <view class="picker-value">{{form.purchaseDate}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="field">
+      <text class="field-label required">能源类型</text>
+      <picker range="{{energyTypes}}" range-key="name" value="{{energyIndex}}" bindchange="onEnergyChange">
+        <view class="picker-value">{{energyTypes[energyIndex].name}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{form.energyType !== 'electric'}}">
+    <text class="form-section-title">燃油参数</text>
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label">燃油标号</text>
+        <picker range="{{fuelGrades}}" value="{{fuelGradeIndex}}" bindchange="onFuelGradeChange">
+          <view class="picker-value">{{fuelGrades[fuelGradeIndex]}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">油价地区</text>
+        <picker range="{{oilProvinces}}" value="{{oilProvinceIndex}}" bindchange="onOilProvinceChange">
+          <view class="picker-value">{{form.oilProvince || '请选择地区'}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="field">
+      <text class="field-label">采用油价（元/L）</text>
+      <view class="oil-price-row">
+        <input class="input oil-price-input" type="digit" value="{{form.oilPrice}}" data-field="oilPrice" bindinput="onInput" />
+        <button class="secondary-button oil-price-button" loading="{{fetchingOilPrice}}" disabled="{{!hasReferencePriceService || fetchingOilPrice}}" bindtap="fetchOilPrice">查询今日油价</button>
+      </view>
+      <text class="field-help" wx:if="{{form.oilPriceSource}}">{{form.oilPriceSource}}{{form.oilPriceUpdatedAt ? ' · 更新于 ' + form.oilPriceUpdatedAt : ''}}</text>
+    </view>
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label required">市区油耗（L/100km）</text>
+        <input class="input" type="digit" value="{{form.cityFuelConsumption}}" data-field="cityFuelConsumption" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label required">高速油耗（L/100km）</text>
+        <input class="input" type="digit" value="{{form.highwayFuelConsumption}}" data-field="highwayFuelConsumption" bindinput="onInput" />
+      </view>
+    </view>
+    <text class="field-help fuel-profile-help">建议填写仪表长期数据或实测值。规划行程后，将按收费道路里程使用高速油耗，其余里程使用市区油耗。</text>
+  </view>
+
+  <view class="card" wx:if="{{form.energyType === 'electric' || form.energyType === 'phev'}}">
+    <text class="form-section-title">用电参数</text>
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label">平均电耗（kWh/100km）</text>
+        <input class="input" type="digit" value="{{form.powerConsumption}}" data-field="powerConsumption" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">平均电价（元/kWh）</text>
+        <input class="input" type="digit" value="{{form.electricPrice}}" data-field="electricPrice" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="field" wx:if="{{form.energyType === 'phev'}}">
+      <text class="field-label">日常纯电里程占比（0—1）</text>
+      <input class="input" type="digit" value="{{form.electricRatio}}" data-field="electricRatio" bindinput="onInput" />
+      <text class="field-help">例如60%的里程使用纯电，则填写0.6。</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="form-section-title">里程与成本</text>
+    <view class="field-grid">
+      <view class="field">
+        <text class="field-label required">当前里程（km）</text>
+        <input class="input" type="number" value="{{form.currentMileage}}" data-field="currentMileage" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">预计年里程（km）</text>
+        <input class="input" type="number" value="{{form.annualMileage}}" data-field="annualMileage" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="field">
+      <text class="field-label">购车价格（元）</text>
+      <input class="input" type="digit" placeholder="用于后续折旧分析" value="{{form.purchasePrice}}" data-field="purchasePrice" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="source-note">
+    <text class="source-note-title">关于油价</text>
+    <text class="source-note-text">在线数据是省级当日参考价，不等同于某一家中石油或中石化油站的成交价。若你享受会员、满减或区域优惠，请直接填写实际支付单价，行程计算会优先使用当前输入值。</text>
+  </view>
+
+  <button class="primary-button save-button" loading="{{saving}}" bindtap="save">保存车辆档案</button>
+</view>

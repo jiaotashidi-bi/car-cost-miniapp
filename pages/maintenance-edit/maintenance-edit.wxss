@@ -1,0 +1,16 @@
+.form-section-title {
+  display: block;
+  margin-bottom: 28rpx;
+  color: #21344d;
+  font-size: 30rpx;
+  font-weight: 680;
+}
+
+.rule-tip {
+  padding: 19rpx 22rpx;
+  border-radius: 16rpx;
+  background: #eef4fb;
+  color: #63758b;
+  font-size: 21rpx;
+  line-height: 1.55;
+}
